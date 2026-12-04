@@ -1,0 +1,56 @@
+python tests/run-startup.py --game /home/brunette/.hermes/cache/scratch/rustic-balance/server --rough-seas /home/brunette/.hermes/cache/scratch/qrs-startup/roughseas_5.0.1/RoughSeas.dll --legacy-compat /home/brunette/.hermes/cache/scratch/qrs-startup/overhaulliblegacycompat_1.2.17/OverhaullibLegacyCompat.dll --source /home/brunette/.hermes/cache/scratch/qrs-startup/quietroughseas_1.8.4/src --dotnet /home/brunette/.hermes/cache/scratch/rustic-balance/dotnet/dotnet --output /home/brunette/.hermes/cache/scratch/qrs-startup/red
+EXIT=1
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/roughseas_5.0.1/RoughSeas.dll SHA256=d0fac1965cb3c991f563a1272e70c80054397ca1f868e31c35f97c4a4d0a3a65
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/overhaulliblegacycompat_1.2.17/OverhaullibLegacyCompat.dll SHA256=be0a5e6dd7e89e01bbc9370dbf24f06150c18c2c6837f5316387019ff5a70ff2
+Legacy loaded: OverhaullibLegacyCompat, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+IL DrawnShare callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS DrawnShare exact bundled IL has one state read
+IL Pace callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS Pace exact bundled IL has one state read
+IL Finish callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS Finish exact bundled IL has one state read
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+PASS all original cosmetic animation and renderer hooks install
+PASS DrawnShare has one owned transpiler
+PASS DrawnShare repatch/unpatch succeeds
+PASS Pace has one owned transpiler
+PASS Pace repatch/unpatch succeeds
+PASS Finish has one owned transpiler
+PASS Finish repatch/unpatch succeeds
+System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+ ---> System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+ ---> System.InvalidOperationException: Expected exactly one MountStrokes animation state read; found 0
+   at QuietRoughSeas.QuietRoughSeasSystem.RewriteStrokeReads[T](IEnumerable`1 instructions)+MoveNext() in /home/brunette/.hermes/cache/scratch/qrs-startup/quietroughseas_1.8.4/src/RowingAnimations.cs:line 71
+   at System.Collections.Generic.List`1.AddRange(IEnumerable`1 collection)
+   at HarmonyLib.CodeTranspiler.ConvertToGeneralInstructions(MethodInfo transpiler, IEnumerable enumerable, Dictionary`2& unassignedValues)
+   at HarmonyLib.CodeTranspiler.<>c__DisplayClass11_0.<GetResult>b__0(MethodInfo transpiler)
+   at System.Collections.Generic.List`1.ForEach(Action`1 action)
+   at HarmonyLib.CodeTranspiler.GetResult(ILGenerator generator, MethodBase method)
+   at HarmonyLib.MethodBodyReader.FinalizeILCodes(List`1 transpilers, Boolean stripLastReturn, Boolean& hasReturnCode, Boolean& methodEndsInDeadCode, List`1 endLabels)
+   at HarmonyLib.MethodCopier.Finalize(Boolean stripLastReturn, Boolean& hasReturnCode, Boolean& methodEndsInDeadCode, List`1 endLabels)
+   at HarmonyLib.MethodCreator.CreateReplacement()
+   at HarmonyLib.PatchFunctions.UpdateWrapper(MethodBase original, PatchInfo patchInfo)
+   at HarmonyLib.PatchProcessor.Patch()
+   at HarmonyLib.Harmony.Patch(MethodBase original, HarmonyMethod prefix, HarmonyMethod postfix, HarmonyMethod transpiler, HarmonyMethod finalizer)
+   at InvokeStub_Harmony.Patch(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   --- End of inner exception stack trace ---
+   at System.Reflection.MethodBaseInvoker.InvokeWithManyArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at QuietRoughSeas.QuietRoughSeasSystem.InstallRowingAnimations(List`1 types) in /home/brunette/.hermes/cache/scratch/qrs-startup/quietroughseas_1.8.4/src/RowingAnimations.cs:line 37
+   at InvokeStub_QuietRoughSeasSystem.InstallRowingAnimations(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   --- End of inner exception stack trace ---
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at StartupChecks.Run(String[] args) in /home/brunette/projects/vs-pszczoly-112/mods/quiet-rough-seas/tests/StartupChecks.cs:line 71
+   at StartupChecks.Main(String[] args) in /home/brunette/projects/vs-pszczoly-112/mods/quiet-rough-seas/tests/StartupChecks.cs:line 28
+Traceback (most recent call last):
+  File "/home/brunette/projects/vs-pszczoly-112/mods/quiet-rough-seas/tests/run-startup.py", line 26, in <module>
+    subprocess.run([str(a.dotnet), 'run', '--project', str(project), '-c', 'Release', '--', str(a.rough_seas.resolve()), str(a.legacy_compat.resolve())], env=env, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/brunette/.hermes/tools/python-3.14.7+202****0901-linux-x64/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/brunette/.hermes/cache/scratch/rustic-balance/dotnet/dotnet', 'run', '--project', '/home/brunette/.hermes/cache/scratch/qrs-startup/red/Startup.csproj', '-c', 'Release', '--', '/home/brunette/.hermes/cache/scratch/qrs-startup/roughseas_5.0.1/RoughSeas.dll', '/home/brunette/.hermes/cache/scratch/qrs-startup/overhaulliblegacycompat_1.2.17/OverhaullibLegacyCompat.dll']' returned non-zero exit status 1.

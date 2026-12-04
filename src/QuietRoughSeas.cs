@@ -89,35 +89,43 @@ namespace QuietRoughSeas
             lock (patchLock)
             {
                 if (patched) return;
-                patched = true;
-            }
 
-            try
-            {
-                List<Type> types = ModTypes(api, TargetModId);
-                LoadHarmony();
+                // Hold the lock through installation and rollback. Success is published
+                // only when the complete owned hook set has been installed.
+                try
+                {
+                    List<Type> types = ModTypes(api, TargetModId);
+                    LoadHarmony();
 
-                int logs = Apply(FindLogMethods(types), "SkipLog", null);
-                if (logs > 0) Mod.Logger.Notification("Silenced {0} Rough Seas debug log methods.", logs);
-                else Mod.Logger.Warning("Found no Rough Seas debug log methods to silence. Rough Seas probably changed how it logs; this mod needs an update.");
+                    int logs = Apply(FindLogMethods(types), "SkipLog", null);
+                    if (logs > 0) Mod.Logger.Notification("Silenced {0} Rough Seas debug log methods.", logs);
+                    else Mod.Logger.Warning("Found no Rough Seas debug log methods to silence. Rough Seas probably changed how it logs; this mod needs an update.");
 
-                int swings = Apply(FindSwingMethods(types), "AllowSwing", null);
-                if (swings > 0) Mod.Logger.Notification("Boats now only take hit damage from axes.");
-                else Mod.Logger.Warning("Found no Rough Seas hull swing method to patch. Boats can still be damaged by hand; this mod needs an update.");
+                    int swings = Apply(FindSwingMethods(types), "AllowSwing", null);
+                    if (swings > 0) Mod.Logger.Notification("Boats now only take hit damage from axes.");
+                    else Mod.Logger.Warning("Found no Rough Seas hull swing method to patch. Boats can still be damaged by hand; this mod needs an update.");
 
-                LoadConfig(api);
+                    LoadConfig(api);
 
-                InstallRowingAnimations(types);
-                InstallAnimationSafety(types);
-                InstallCurrents(api, types);
-                InstallRiverPlayers(api);
-                InstallLightning();
-                InstallPlayerMotion(types);
+                    InstallRowingAnimations(types);
+                    InstallAnimationSafety(types);
+                    InstallCurrents(api, types);
+                    InstallRiverPlayers(api);
+                    InstallLightning();
+                    InstallPlayerMotion(types);
 
-            }
-            catch (Exception e)
-            {
-                Mod.Logger.Warning("Could not patch Rough Seas: {0}", e);
+                    patched = true;
+                }
+                catch (Exception e)
+                {
+                    patched = false;
+                    try { RemoveOwnedHooks(); }
+                    catch (Exception rollbackError)
+                    {
+                        Mod.Logger.Warning("Could not roll back Quiet Rough Seas hooks; startup remains retryable: {0}", rollbackError);
+                    }
+                    Mod.Logger.Warning("Could not patch Rough Seas; owned hooks rolled back when possible, startup remains retryable: {0}", e);
+                }
             }
         }
 
@@ -324,6 +332,20 @@ namespace QuietRoughSeas
             harmonyMethodType = harmonyAsm.GetType("HarmonyLib.HarmonyMethod", true);
             harmony = Activator.CreateInstance(harmonyType, new object[] { HarmonyId });
 
+            // Harmony's registry outlives a source-mod assembly on client reload.
+            // A new assembly has a fresh static `patched` flag, but registering
+            // our transpiler again chains two rewrites: the second sees no raw
+            // state read and (correctly) rejects the unexpected instruction set.
+            // Replace only our persistent owner before reinstalling all hooks.
+            // Never remove another mod's patches or relax the IL count guards.
+            MethodInfo unpatchOwned = harmonyType.GetMethod("UnpatchAll", new[] { typeof(string) });
+            if (unpatchOwned == null) throw new MissingMethodException("HarmonyLib.Harmony", "UnpatchAll(string)");
+            MethodInfo hasOwned = harmonyType.GetMethod("HasAnyPatches", new[] { typeof(string) });
+            if (hasOwned == null) throw new MissingMethodException("HarmonyLib.Harmony", "HasAnyPatches(string)");
+            if ((bool)hasOwned.Invoke(null, new object[] { HarmonyId }))
+                Mod.Logger.Notification("Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.");
+            unpatchOwned.Invoke(harmony, new object[] { HarmonyId });
+
             // Harmony.Patch(MethodBase original, HarmonyMethod prefix, postfix, transpiler, finalizer)
             foreach (MethodInfo m in harmonyType.GetMethods(BindingFlags.Instance | BindingFlags.Public))
             {
@@ -336,6 +358,15 @@ namespace QuietRoughSeas
                 }
             }
             if (harmonyPatch == null) throw new MissingMethodException("HarmonyLib.Harmony", "Patch");
+        }
+
+        // Never use an unscoped unpatch: the Harmony registry is shared with every mod.
+        void RemoveOwnedHooks()
+        {
+            if (harmony == null) return;
+            MethodInfo unpatchOwned = harmony.GetType().GetMethod("UnpatchAll", new[] { typeof(string) });
+            if (unpatchOwned == null) throw new MissingMethodException("HarmonyLib.Harmony", "UnpatchAll(string)");
+            unpatchOwned.Invoke(harmony, new object[] { HarmonyId });
         }
 
         /// <summary>Puts the named static prefix (and optional postfix) of this class on every target. Returns how many were patched.</summary>
@@ -361,6 +392,7 @@ namespace QuietRoughSeas
                 catch (Exception e)
                 {
                     Mod.Logger.Warning("Could not patch {0}.{1}: {2}", target.DeclaringType.FullName, target.Name, e.InnerException ?? e);
+                    throw;
                 }
             }
             return count;

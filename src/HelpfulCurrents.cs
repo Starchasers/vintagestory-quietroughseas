@@ -36,6 +36,7 @@ namespace QuietRoughSeas
             catch (Exception e)
             {
                 api.Logger.Warning("[QuietRoughSeas] Could not filter Rough Seas boat currents: {0}", e);
+                throw;
             }
 
             // Rivers is optional. Only its boat patch is intercepted, never the swimmer physics patch.
@@ -58,6 +59,7 @@ namespace QuietRoughSeas
             catch (Exception e)
             {
                 api.Logger.Warning("[QuietRoughSeas] Could not filter Rivers boat currents: {0}", e);
+                throw;
             }
         }
 

@@ -28,7 +28,11 @@ namespace QuietRoughSeas
                 if (Apply(targets, "RiverPlayerCurrentPrefix", null) == 0)
                     api.Logger.Warning("[QuietRoughSeas] Rivers player current prefix not found; player currents remain upstream.");
             }
-            catch (Exception e) { api.Logger.Warning("[QuietRoughSeas] Could not control Rivers player currents: {0}", e); }
+            catch (Exception e)
+            {
+                api.Logger.Warning("[QuietRoughSeas] Could not control Rivers player currents: {0}", e);
+                throw;
+            }
         }
 
         // This prefixes Rivers' prefix ITSELF, not vanilla DoApply. __2 is its entity argument.

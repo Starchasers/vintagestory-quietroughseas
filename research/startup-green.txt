@@ -1,0 +1,48 @@
+python tests/run-startup.py --game /home/brunette/.hermes/cache/scratch/rustic-balance/server --rough-seas /home/brunette/.hermes/cache/scratch/qrs-startup/roughseas_5.0.1/RoughSeas.dll --legacy-compat /home/brunette/.hermes/cache/scratch/qrs-startup/overhaulliblegacycompat_1.2.17/OverhaullibLegacyCompat.dll --dotnet /home/brunette/.hermes/cache/scratch/rustic-balance/dotnet/dotnet --output /home/brunette/.hermes/cache/scratch/qrs-startup/green
+EXIT=0
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/roughseas_5.0.1/RoughSeas.dll SHA256=d0fac1965cb3c991f563a1272e70c80054397ca1f868e31c35f97c4a4d0a3a65
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/overhaulliblegacycompat_1.2.17/OverhaullibLegacyCompat.dll SHA256=be0a5e6dd7e89e01bbc9370dbf24f06150c18c2c6837f5316387019ff5a70ff2
+Legacy loaded: OverhaullibLegacyCompat, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+IL DrawnShare callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS DrawnShare exact bundled IL has one state read
+IL Pace callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS Pace exact bundled IL has one state read
+IL Finish callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS Finish exact bundled IL has one state read
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+PASS all original cosmetic animation and renderer hooks install
+PASS DrawnShare has one owned transpiler
+PASS DrawnShare repatch/unpatch succeeds
+PASS Pace has one owned transpiler
+PASS Pace repatch/unpatch succeeds
+PASS Finish has one owned transpiler
+PASS Finish repatch/unpatch succeeds
+LOG Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+PASS cosmetic animation and renderer hooks reinstall after restart
+PASS restart preserves foreign patches
+PASS second startup installation succeeds without duplicate transpiler
+PASS DrawnShare remains patched exactly once
+PASS Pace remains patched exactly once
+PASS Finish remains patched exactly once
+PASS unexpected 0-read IL still fails loudly
+PASS unexpected 2-read IL still fails loudly
+PASS not-ready Pace/DrawnShare are safe null
+PASS not-ready Finish retains upstream bookkeeping
+LOG Cosmetic lifecycle guard animation-read: manager/animator context not ready; suppressed repeats=0. Will retry when ready.
+PASS not-ready Pace/DrawnShare are safe AnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS not-ready Pace/DrawnShare are safe PlayerAnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS not-ready Pace/DrawnShare are safe PlayerAnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS ready Pace preserves clone and speed scaling
+PASS ready DrawnShare preserves progress
+PASS ready to unloaded lifecycle is safe
+PASS animator readiness recovers without permanent disable
+PASS ready native PlayerAnimationManager preserves pace fp=True
+PASS ready native PlayerAnimationManager preserves pace fp=False
+PASS unrelated exceptions propagate unchanged
+TOTAL 33 assertions passed

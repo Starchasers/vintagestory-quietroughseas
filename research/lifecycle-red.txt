@@ -1,0 +1,66 @@
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/roughseas_5.0.1/RoughSeas.dll SHA256=d0fac1965cb3c991f563a1272e70c80054397ca1f868e31c35f97c4a4d0a3a65
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/overhaulliblegacycompat_1.2.17/OverhaullibLegacyCompat.dll SHA256=be0a5e6dd7e89e01bbc9370dbf24f06150c18c2c6837f5316387019ff5a70ff2
+Legacy loaded: OverhaullibLegacyCompat, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+IL DrawnShare callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS DrawnShare exact bundled IL has one state read
+IL Pace callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS Pace exact bundled IL has one state read
+IL Finish callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS Finish exact bundled IL has one state read
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+PASS all original cosmetic animation and renderer hooks install
+PASS DrawnShare has one owned transpiler
+PASS DrawnShare repatch/unpatch succeeds
+PASS Pace has one owned transpiler
+PASS Pace repatch/unpatch succeeds
+PASS Finish has one owned transpiler
+PASS Finish repatch/unpatch succeeds
+LOG Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+PASS cosmetic animation and renderer hooks reinstall after restart
+PASS restart preserves foreign patches
+PASS second startup installation succeeds without duplicate transpiler
+PASS DrawnShare remains patched exactly once
+PASS Pace remains patched exactly once
+PASS Finish remains patched exactly once
+PASS unexpected 0-read IL still fails loudly
+PASS unexpected 2-read IL still fails loudly
+PASS not-ready Pace/DrawnShare are safe null
+PASS not-ready Finish retains upstream bookkeeping
+LOG Cosmetic lifecycle guard animation-read: manager/animator context not ready; suppressed repeats=0. Will retry when ready.
+PASS not-ready Pace/DrawnShare are safe AnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS not-ready Pace/DrawnShare are safe PlayerAnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS not-ready Pace/DrawnShare are safe PlayerAnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS ready Pace preserves clone and speed scaling
+PASS ready DrawnShare preserves progress
+PASS ready to unloaded lifecycle is safe
+PASS animator readiness recovers without permanent disable
+PASS ready native PlayerAnimationManager preserves pace fp=True
+PASS ready native PlayerAnimationManager preserves pace fp=False
+PASS unrelated exceptions propagate unchanged
+LOG Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.
+LOG Silenced {0} Rough Seas debug log methods. System.Object[]
+LOG Boats now only take hit damage from axes.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+LOG Lightning damage to animals is {0}. System.Object[]
+LOG Could not patch Rough Seas: {0} System.Object[]
+PASS late actual StartPre failure occurs after owned hooks installed
+System.Exception: FAIL late failed StartPre rolls back every owned hook
+   at StartupChecks.Check(Boolean ok, String message) in /home/brunette/projects/vs-pszczoly-112/mods/quiet-rough-seas/tests/StartupChecks.cs:line 18
+   at StartupChecks.Lifecycle(Assembly upstream, Mod ownMod) in /home/brunette/projects/vs-pszczoly-112/mods/quiet-rough-seas/tests/StartupChecks.cs:line 130
+   at StartupChecks.Run(String[] args) in /home/brunette/projects/vs-pszczoly-112/mods/quiet-rough-seas/tests/StartupChecks.cs:line 87
+   at StartupChecks.Main(String[] args) in /home/brunette/projects/vs-pszczoly-112/mods/quiet-rough-seas/tests/StartupChecks.cs:line 28
+Traceback (most recent call last):
+  File "/home/brunette/projects/vs-pszczoly-112/mods/quiet-rough-seas/tests/run-startup.py", line 26, in <module>
+    subprocess.run([str(a.dotnet), 'run', '--project', str(project), '-c', 'Release', '--', str(a.rough_seas.resolve()), str(a.legacy_compat.resolve())], env=env, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/brunette/.hermes/tools/python-3.14.7+20260901-linux-x64/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/brunette/.hermes/cache/scratch/rustic-balance/dotnet/dotnet', 'run', '--project', '/home/brunette/.hermes/cache/scratch/qrs-startup/lifecycle-red/Startup.csproj', '-c', 'Release', '--', '/home/brunette/.hermes/cache/scratch/qrs-startup/roughseas_5.0.1/RoughSeas.dll', '/home/brunette/.hermes/cache/scratch/qrs-startup/overhaulliblegacycompat_1.2.17/OverhaullibLegacyCompat.dll']' returned non-zero exit status 1.

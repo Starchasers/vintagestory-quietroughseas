@@ -1,0 +1,130 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  QuietRoughSeas.Reload -> /home/brunette/.hermes/cache/scratch/qrs-startup/lifecycle-green/reload/bin/Release/net10.0/QuietRoughSeas.Reload.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.93
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/roughseas_5.0.1/RoughSeas.dll SHA256=d0fac1965cb3c991f563a1272e70c80054397ca1f868e31c35f97c4a4d0a3a65
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/overhaulliblegacycompat_1.2.17/OverhaullibLegacyCompat.dll SHA256=be0a5e6dd7e89e01bbc9370dbf24f06150c18c2c6837f5316387019ff5a70ff2
+DEPENDENCY /home/brunette/.hermes/cache/scratch/qrs-startup/lifecycle-green/reload/bin/Release/net10.0/QuietRoughSeas.Reload.dll SHA256=8dec0a65a66ed3a337a449def17e7b6591cc4516f7647bb50613a3159979ef9d
+Legacy loaded: OverhaullibLegacyCompat, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+IL DrawnShare callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS DrawnShare exact bundled IL has one state read
+IL Pace callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS Pace exact bundled IL has one state read
+IL Finish callvirt Vintagestory.API.Common.IAnimationManager::Vintagestory.API.Common.RunningAnimation GetAnimationState(System.String)
+PASS Finish exact bundled IL has one state read
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+PASS all original cosmetic animation and renderer hooks install
+PASS DrawnShare has one owned transpiler
+PASS DrawnShare repatch/unpatch succeeds
+PASS Pace has one owned transpiler
+PASS Pace repatch/unpatch succeeds
+PASS Finish has one owned transpiler
+PASS Finish repatch/unpatch succeeds
+LOG Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+PASS cosmetic animation and renderer hooks reinstall after restart
+PASS restart preserves foreign patches
+PASS second startup installation succeeds without duplicate transpiler
+PASS DrawnShare remains patched exactly once
+PASS Pace remains patched exactly once
+PASS Finish remains patched exactly once
+PASS unexpected 0-read IL still fails loudly
+PASS unexpected 2-read IL still fails loudly
+PASS not-ready Pace/DrawnShare are safe null
+PASS not-ready Finish retains upstream bookkeeping
+LOG Cosmetic lifecycle guard animation-read: manager/animator context not ready; suppressed repeats=0. Will retry when ready.
+PASS not-ready Pace/DrawnShare are safe AnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS not-ready Pace/DrawnShare are safe PlayerAnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS not-ready Pace/DrawnShare are safe PlayerAnimationManager
+PASS not-ready Finish retains upstream bookkeeping
+PASS ready Pace preserves clone and speed scaling
+PASS ready DrawnShare preserves progress
+PASS ready to unloaded lifecycle is safe
+PASS animator readiness recovers without permanent disable
+PASS ready native PlayerAnimationManager preserves pace fp=True
+PASS ready native PlayerAnimationManager preserves pace fp=False
+PASS unrelated exceptions propagate unchanged
+LOG Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.
+LOG Silenced {0} Rough Seas debug log methods. System.Object[]
+LOG Boats now only take hit damage from axes.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+LOG Lightning damage to animals is {0}. System.Object[]
+LOG Could not patch Rough Seas; owned hooks rolled back when possible, startup remains retryable: {0} System.Object[]
+PASS late actual StartPre failure occurs after owned hooks installed
+PASS late failed StartPre rolls back every owned hook
+PASS late failed StartPre remains retryable
+PASS late rollback preserves foreign hook
+LOG Silenced {0} Rough Seas debug log methods. System.Object[]
+LOG Boats now only take hit damage from axes.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+LOG Lightning damage to animals is {0}. System.Object[]
+LOG Guarded Rough Seas zero-time swimming, non-finite vessel lift, player and mount motion packets.
+PASS late actual StartPre retry completes
+LOG Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.
+LOG Silenced {0} Rough Seas debug log methods. System.Object[]
+LOG Boats now only take hit damage from axes.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+LOG [QuietRoughSeas] Could not filter Rough Seas boat currents: {0} System.Object[]
+LOG Could not patch Rough Seas; owned hooks rolled back when possible, startup remains retryable: {0} System.Object[]
+PASS current actual StartPre failure occurs after owned hooks installed
+PASS current failed StartPre rolls back every owned hook
+PASS current failed StartPre remains retryable
+PASS current rollback preserves foreign hook
+LOG Silenced {0} Rough Seas debug log methods. System.Object[]
+LOG Boats now only take hit damage from axes.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+LOG Lightning damage to animals is {0}. System.Object[]
+LOG Guarded Rough Seas zero-time swimming, non-finite vessel lift, player and mount motion packets.
+PASS current actual StartPre retry completes
+LOG Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.
+LOG Could not patch {0}.{1}: {2} System.Object[]
+LOG Could not patch Rough Seas; owned hooks rolled back when possible, startup remains retryable: {0} System.Object[]
+PASS patch actual StartPre failure occurs after owned hooks installed
+PASS patch failed StartPre rolls back every owned hook
+PASS patch failed StartPre remains retryable
+PASS patch rollback preserves foreign hook
+LOG Silenced {0} Rough Seas debug log methods. System.Object[]
+LOG Boats now only take hit damage from axes.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+LOG Lightning damage to animals is {0}. System.Object[]
+LOG Guarded Rough Seas zero-time swimming, non-finite vessel lift, player and mount motion packets.
+PASS patch actual StartPre retry completes
+PASS actual StartPre installs full hook set, not just rowing
+PASS actual same-assembly repeated StartPre is idempotent
+PASS second source assembly context has independent type/static state
+LOG Replacing previous Quiet Rough Seas Harmony hooks before startup; other patch owners are unchanged.
+LOG Silenced {0} Rough Seas debug log methods. System.Object[]
+LOG Boats now only take hit damage from axes.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+LOG Lightning damage to animals is {0}. System.Object[]
+LOG Could not patch Rough Seas; owned hooks rolled back when possible, startup remains retryable: {0} System.Object[]
+PASS second-context actual StartPre failure rolls back replaced owned hooks
+PASS second-context failed StartPre remains retryable
+PASS second-context failure preserves foreign hook
+LOG Silenced {0} Rough Seas debug log methods. System.Object[]
+LOG Boats now only take hit damage from axes.
+LOG Guarded Rough Seas rowing animation reads until each manager's animator is ready.
+LOG Guarded Rough Seas cosmetic animation and renderer lifecycles (bounded mod-owned exception containment).
+LOG Lightning damage to animals is {0}. System.Object[]
+LOG Guarded Rough Seas zero-time swimming, non-finite vessel lift, player and mount motion packets.
+PASS second-context actual StartPre retry completes
+PASS actual second-context StartPre replaces full owned hook set without duplicates
+PASS every replacement hook and generated transpiler belongs to the new source context
+PASS source reload preserves foreign hook
+PASS second context repeated actual StartPre stays idempotent
+TOTAL 59 assertions passed
